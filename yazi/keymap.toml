@@ -1,0 +1,162 @@
+# ══════════════════════════════════════════════════════════════════════════
+#  yazi · Emacs / Dired-flavoured keymap            (yazi 26.9.x)
+#
+#  Each section below uses `prepend_keymap`, which is *added in front of*
+#  yazi's built-in keymap. Consequences:
+#
+#    · only the keys listed here change — everything else is untouched
+#    · any key listed here wins over the yazi default for that key
+#      (so `p` no longer pastes, `d` no longer trashes, …)
+#    · vim-ish j/k, Enter, o, s, z, g… all still work as before
+#
+#  See the whole live keymap inside yazi with:   ~   (help)
+#  Where a yazi default had to move, the new key is listed next to it.
+# ══════════════════════════════════════════════════════════════════════════
+
+[mgr]
+prepend_keymap = [
+	# ─── Cursor movement ──────────────────────────────────────────────────
+	# Emacs C-n / C-p and Dired n / p. Deliberately no wrap-around at the
+	# edges, like next-line / previous-line in Emacs.
+	{ on = "<C-n>", run = "arrow 1",  desc = "Next file (Emacs C-n)" },
+	{ on = "<C-p>", run = "arrow -1", desc = "Previous file (Emacs C-p)" },
+	{ on = "n",     run = "arrow 1",  desc = "Next file (Dired n)" },
+	{ on = "p",     run = "arrow -1", desc = "Previous file (Dired p)" },
+
+	# Emacs C-f / C-b = forward / backward one level; Dired ^ = up.
+	{ on = "<C-f>", run = "enter", desc = "Enter directory (forward)" },
+	{ on = "<C-b>", run = "leave", desc = "Parent directory (back)" },
+	{ on = "^",     run = "leave", desc = "Parent directory (Dired ^)" },
+
+	# Dired opens files with f / e / RET. `f` is yazi's filter, so `e` is
+	# the Dired-style open here (RET works too).
+	{ on = "e", run = "open", desc = "Open file (Dired e)" },
+
+	# Beginning / end of the listing.
+	{ on = "<C-a>", run = "arrow top", desc = "First file (Emacs C-a)" },
+	{ on = "<C-e>", run = "arrow bot", desc = "Last file (Emacs C-e)" },
+	{ on = "<A-<>", run = "arrow top", desc = "First file (Emacs M-<)" },
+	{ on = "<A->>", run = "arrow bot", desc = "Last file (Emacs M->)" },
+
+	# Paging: Emacs C-v = down a page, M-v = up a page.
+	{ on = "<C-v>", run = "arrow 100%",  desc = "Page down (Emacs C-v)" },
+	{ on = "<A-v>", run = "arrow -100%", desc = "Page up (Emacs M-v)" },
+
+	# Half-page scrolling stays on yazi's C-d / C-u.
+
+	# ─── Marks (Dired) ────────────────────────────────────────────────────
+	# yazi has one kind of "mark": the selection. Every file command
+	# (delete, copy, move, …) acts on the marks, or on the hovered file
+	# if nothing is marked — same rule as Dired.
+	#
+	# m / d / u mark (or flag) and step down one line, like in Dired.
+	{ on = "m", run = [ "toggle --state=on", "arrow 1" ], desc = "Mark file, move down (Dired m)" },
+	{ on = "d", run = [ "toggle --state=on", "arrow 1" ], desc = "Flag for deletion, move down (Dired d / delete with x)" },
+	{ on = "u", run = [ "toggle --state=off", "arrow 1" ], desc = "Unmark file, move down (Dired u)" },
+	{ on = "U", run = "toggle_all --state=off", desc = "Unmark everything (Dired U)" },
+
+	# Dired `t` is yazi's tab prefix, so toggle-all keeps its yazi home:
+	{ on = "<A-t>", run = "toggle_all", desc = "Toggle all marks (Dired t)" },
+	# Mark every file (Emacs C-x h):
+	{ on = [ "<C-x>", "h" ], run = "toggle_all --state=on", desc = "Mark every file (Emacs C-x h)" },
+	# Emacs set-mark-command:
+	{ on = "<C-Space>", run = [ "toggle --state=on", "arrow 1" ], desc = "Set mark (Emacs C-SPC)" },
+
+	# ─── File operations ──────────────────────────────────────────────────
+	{ on = "x", run = "remove", desc = "Delete flagged files (Dired x, to trash)" },
+	{ on = "D", run = "remove --permanently", desc = "Delete for real (Dired D)" },
+
+	{ on = "C", run = "yank", desc = "Copy files (Dired C)" },
+	{ on = "<C-w>", run = "yank --cut", desc = "Cut files (Emacs C-w)" },
+	{ on = "<C-y>", run = "paste", desc = "Paste files (Emacs C-y)" },
+	{ on = "<A-w>", run = "copy filename", desc = "Copy filename to clipboard (Emacs M-w)" },
+
+	{ on = "R", run = "rename --cursor=before_ext", desc = "Rename / move (Dired R)" },
+	{ on = "+", run = "create --dir", desc = "Create directory (Dired +)" },
+	{ on = "!", run = "shell --interactive", desc = "Shell command (Dired !)" },
+	{ on = "<A-g>", run = "refresh", desc = "Re-read the directory (Dired g)" },
+
+	# ─── Searching ────────────────────────────────────────────────────────
+	# C-s / C-r start yazi's incremental find here (like isearch);
+	# M-n / M-p jump between the matches it found (like occur/next-error).
+	{ on = "<C-s>", run = "find --smart", desc = "Search this directory (Emacs C-s)" },
+	{ on = "<C-r>", run = "find --previous --smart", desc = "Search backwards (Emacs C-r)" },
+	{ on = "<A-n>", run = "find_arrow", desc = "Next match (Emacs M-n)" },
+	{ on = "<A-p>", run = "find_arrow --previous", desc = "Previous match (Emacs M-p)" },
+
+	# ─── Cancelling / leaving ─────────────────────────────────────────────
+	# C-g cancels the active find / filter / visual mode but keeps your
+	# marks. Plain Esc (yazi default) still clears everything.
+	{ on = "<C-g>", run = "escape --find --visual --filter --search", desc = "Cancel, keep marks (Emacs C-g)" },
+	{ on = [ "<C-x>", "<C-c>" ], run = "quit", desc = "Quit yazi (Emacs C-x C-c)" },
+
+	# ─── Re-homed yazi defaults ───────────────────────────────────────────
+	# `m` is now Dired's mark key, so the linemode menu moved from
+	# `m …` to `M …` (Shift+m). Same second keys as before.
+	{ on = [ "M", "s" ], run = "linemode size",        desc = "Linemode: size" },
+	{ on = [ "M", "p" ], run = "linemode permissions", desc = "Linemode: permissions" },
+	{ on = [ "M", "b" ], run = "linemode btime",       desc = "Linemode: btime" },
+	{ on = [ "M", "m" ], run = "linemode mtime",       desc = "Linemode: mtime" },
+	{ on = [ "M", "o" ], run = "linemode owner",       desc = "Linemode: owner" },
+	{ on = [ "M", "n" ], run = "linemode none",        desc = "Linemode: none" },
+]
+
+# ─── Popups & dialogs: same Emacs habits everywhere ──────────────────────
+# C-n / C-p to move, C-g to cancel, q to close.
+
+[tasks]
+prepend_keymap = [
+	{ on = "<C-n>", run = "arrow next", desc = "Next task (Emacs C-n)" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Previous task (Emacs C-p)" },
+	{ on = "<C-g>", run = "close", desc = "Close task manager (Emacs C-g)" },
+	{ on = "q", run = "close", desc = "Close task manager" },
+]
+
+[spot]
+prepend_keymap = [
+	{ on = "<C-n>", run = "arrow next", desc = "Next line (Emacs C-n)" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Previous line (Emacs C-p)" },
+	{ on = "<C-f>", run = "swipe next", desc = "Next file (Emacs C-f)" },
+	{ on = "<C-b>", run = "swipe prev", desc = "Previous file (Emacs C-b)" },
+	{ on = "<C-g>", run = "close", desc = "Close the spot (Emacs C-g)" },
+	{ on = "q", run = "close", desc = "Close the spot" },
+]
+
+[pick]
+prepend_keymap = [
+	{ on = "n",     run = "arrow next", desc = "Next option (Dired n)" },
+	{ on = "p",     run = "arrow prev", desc = "Previous option (Dired p)" },
+	{ on = "<C-n>", run = "arrow next", desc = "Next option (Emacs C-n)" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Previous option (Emacs C-p)" },
+	{ on = "<C-g>", run = "close", desc = "Cancel pick (Emacs C-g)" },
+	{ on = "q", run = "close", desc = "Cancel pick" },
+]
+
+[confirm]
+prepend_keymap = [
+	{ on = "<C-n>", run = "arrow next", desc = "Next line (Emacs C-n)" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Previous line (Emacs C-p)" },
+	{ on = "<C-g>", run = "close", desc = "Cancel the confirm (Emacs C-g)" },
+]
+
+[cmp]
+prepend_keymap = [
+	{ on = "<C-g>", run = "close", desc = "Cancel completion (Emacs C-g)" },
+]
+
+[help]
+prepend_keymap = [
+	{ on = "n",     run = "arrow next", desc = "Next line (Dired n)" },
+	{ on = "p",     run = "arrow prev", desc = "Previous line (Dired p)" },
+	{ on = "<C-n>", run = "arrow next", desc = "Next line (Emacs C-n)" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Previous line (Emacs C-p)" },
+	{ on = "q",     run = "close", desc = "Close help (Emacs q)" },
+	{ on = "<C-g>", run = "escape", desc = "Close help (Emacs C-g)" },
+]
+
+# ─── Text input: C-a/C-e/C-b/C-f/C-k/C-d/C-n/C-p and M-b/M-f are already
+#     Emacs-like in yazi. Only C-g (abort) is missing.
+[input]
+prepend_keymap = [
+	{ on = "<C-g>", run = "escape", desc = "Abort this prompt (Emacs C-g)" },
+]

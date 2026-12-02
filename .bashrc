@@ -17,6 +17,8 @@ PS1="${yel} ${clr} \w${blu} \$${clr} "		#  ~ $
 HISTCONTROL=ignoredups
 
 # Alias
+alias e='emacs -nw'
+
 alias diff='diff --color -u'
 alias grep='grep --color=auto'
 alias tree='tree -C --dirsfirst'
@@ -57,6 +59,11 @@ function y() {
 		builtin cd -- "$cwd"
 	fi
 	rm -f -- "$tmp"
+}
+
+function dps-vpn() {
+    sudo systemctl start tailscaled
+    sudo tailscale up
 }
 
 # fzf
