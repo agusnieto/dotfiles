@@ -24,16 +24,13 @@ input {
         scroll-method "two-finger"
         tap-button-map "left-right-middle"
         click-method "clickfinger"
-        // disabled-on-external-mouse
+        disabled-on-external-mouse
     }
 
     mouse {
-        // off
-        // natural-scroll
-        // accel-speed 0.2
+        accel-speed 0.2
         accel-profile "flat"
         scroll-factor 1.0
-        // scroll-method "no-scroll"
     }
 
     trackpoint {
@@ -53,7 +50,7 @@ input {
         off
     }
 
-    // disable-power-key-handling
+    disable-power-key-handling
 
     mod-key "Super"
     mod-key-nested "Alt"
