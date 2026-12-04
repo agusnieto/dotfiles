@@ -1,0 +1,14 @@
+include "layout.kdl"
+include "animations.kdl"
+include "recent.kdl"
+
+include "input.kdl"
+include "binds.kdl"
+include "switch.kdl"
+
+include "output.kdl"
+
+include "rules.kdl"
+
+include "misc.kdl"
+

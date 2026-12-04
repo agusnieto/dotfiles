@@ -1,0 +1,13 @@
+output "eDP-1" {
+    // off
+    mode "3200x2000@120.000"
+    scale 1.75
+    transform "normal"
+    position x=0 y=0
+    focus-at-startup
+        backdrop-color "212121"
+
+    hot-corners {
+        top-left
+    }
+}

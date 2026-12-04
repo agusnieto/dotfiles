@@ -1,0 +1,26 @@
+recent-windows {
+    debounce-ms 750
+
+    open-delay-ms 150
+
+    // KURISU
+    highlight {
+        active-color "#191654"
+        urgent-color "#43c6ac"
+        padding 30
+        corner-radius 0
+    }
+
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+
+    binds {
+        Mod+Tab         { next-window; }
+        Mod+Shift+Tab   { previous-window; }
+
+        Alt+Tab         { next-window     filter="app-id"; }
+        Alt+Shift+Tab   { previous-window filter="app-id"; }
+    }
+}
