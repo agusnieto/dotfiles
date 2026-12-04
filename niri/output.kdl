@@ -5,7 +5,7 @@ output "eDP-1" {
     transform "normal"
     position x=0 y=0
     focus-at-startup
-        backdrop-color "212121"
+    backdrop-color "212121"
 
     hot-corners {
         top-left

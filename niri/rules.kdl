@@ -1,1 +1,7 @@
-// There are no rules in this town
+window-rule {
+    match app-id="foot"
+    default-column-width { proportion 0.8; }
+    background-effect {
+        xray false
+    }
+}

@@ -1,21 +1,17 @@
 recent-windows {
-    debounce-ms 750
+    debounce-ms 400
+    open-delay-ms 100
 
-    open-delay-ms 150
-
-    // KURISU
     highlight {
-        active-color "#191654"
-        urgent-color "#43c6ac"
-        padding 30
-        corner-radius 0
+        active-color "#43c6ac"
+        urgent-color "#c76b98"
+        padding 24
+        corner-radius 6
     }
-
     previews {
-        max-height 480
-        max-scale 0.5
+        max-height 400
+        max-scale 0.4
     }
-
     binds {
         Mod+Tab         { next-window; }
         Mod+Shift+Tab   { previous-window; }

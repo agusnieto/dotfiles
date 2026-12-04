@@ -25,14 +25,13 @@ layout {
         urgent-gradient from="#71b280" to="#43c6ac" angle=45
     }
 
-        // KURISU
     shadow {
         on
-        softness 30
-        spread 5
-        offset x=0 y=5
+        softness 22
+        spread 3
+        offset x=0 y=6
         draw-behind-window true
-        color "#00000070"
+        color "#0a0612b0"
     }
 
     tab-indicator {
