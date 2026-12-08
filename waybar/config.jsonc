@@ -1,0 +1,24 @@
+// -*- mode: jsonc -*-
+{
+    "include": [
+        "modules/**/*.jsonc"
+    ],
+    // "layer": "top", // Waybar at top layer (Neo: I dont remember if this is supposed to be top)
+    "position": "top",
+    "height": 30, // Waybar height (to be removed for auto height) (Neo: Evaluating removing honestly, pfhaha)
+    // "width": 1280, // Waybar width (Neo: Oh this is definetly never fixed)
+    "spacing": 4, // Gaps between modules (4px) (Neo: Uhh, im always fighting wheather this controls it or the css)
+
+    // Modules (Neo: I know I just placed 5 just to test and try things)
+    "modules-left": [
+        "niri/workspaces",
+    ],
+    "modules-center": [
+        "clock",
+    ],
+    "modules-right": [
+        "tray",
+        "backlight",
+        "battery",
+    ],
+}
