@@ -23,7 +23,7 @@ binds {
     Mod+G       { toggle-overview; }
 
     Mod+I       { spawn "dunstctl" "history-pop"; }
-    Mod+Shift+I { spawn "dunstctl" "dismiss" "-a"; }
+    Mod+Shift+I { spawn "dunstctl" "close-all"; }
 
     // Programs ........................................
     Mod+Q { spawn "foot"; }
