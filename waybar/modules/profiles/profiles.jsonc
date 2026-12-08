@@ -1,3 +1,4 @@
+{
 "power-profiles-daemon": {
   "format": "{icon}",
   "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
@@ -8,4 +9,5 @@
     "balanced": "",
     "power-saver": ""
   }
-},
+}
+}

@@ -1,3 +1,4 @@
+{
 "niri/workspaces": {
     "format": "{icon} {windows}",
     "format-window-separator": " ",
@@ -18,4 +19,5 @@
         "active": "",
         "default": ""
     }
-},
+}
+}

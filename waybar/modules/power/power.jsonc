@@ -1,3 +1,4 @@
+{
 "custom/power": {
     "format" : "⏻ ",
 	"tooltip": false,
@@ -9,4 +10,5 @@
 		"suspend": "systemctl suspend",
 		"hibernate": "systemctl hibernate"
 	}
+}
 }
