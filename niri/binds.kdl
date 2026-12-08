@@ -25,7 +25,9 @@ binds {
     Mod+I       { spawn "dunstctl" "history-pop"; }
     Mod+Shift+I { spawn "dunstctl" "close-all"; }
 
-    Mod+K { spawn-sh "~/.config/niri/scripts/reload-waybar.sh"; }
+    Mod+K       { spawn-sh "~/.config/niri/scripts/reload-waybar.sh"; }
+
+    Mod+Escape  { spawn-sh "~/.config/niri/scripts/session.sh"; }
 
     // Programs ........................................
     Mod+Q { spawn "foot"; }

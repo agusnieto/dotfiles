@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 set -u
 
 choice=$(printf 'lock\nsuspend\nreboot\npoweroff' | rofi -dmenu -i -p 'session') || exit 0
