@@ -9,6 +9,7 @@
 @import "modules/mpd/mpd.css";
 @import "modules/network/network.css";
 @import "modules/profiles/profiles.css";
+@import "modules/privacy/privacy.css";
 @import "modules/pulseaudio/pulseaudio.css";
 @import "modules/temperature/temperature.css";
 @import "modules/tray/tray.css";
@@ -61,77 +62,4 @@ button {
 button:hover {
     background: inherit;
     box-shadow: inset 0 -3px #ffffff;
-}
-
-
-#mode {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
-}
-
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#mpd {
-    padding: 0 10px;
-    color: #ffffff;
-}
-
-
-label:focus {
-    background-color: #000000;
-}
-
-
-
-#disk {
-    background-color: #964B00;
-}
-
-
-
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad.empty {
-    background-color: transparent;
-}
-
-#privacy {
-    padding: 0;
-}
-
-#privacy-item {
-    padding: 0 5px;
-    color: white;
-}
-
-#privacy-item.screenshare {
-    background-color: #cf5700;
-}
-
-#privacy-item.audio-in {
-    background-color: #1ca000;
-}
-
-#privacy-item.audio-out {
-    background-color: #0069d4;
-}
-
-#privacy-item.location {
-    background-color: #00afff;
 }

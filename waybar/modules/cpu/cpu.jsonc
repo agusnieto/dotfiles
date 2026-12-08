@@ -1,6 +1,6 @@
 {
-"cpu": {
-    "format": "{usage}% ",
-    "tooltip": false
-}
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    }
 }
