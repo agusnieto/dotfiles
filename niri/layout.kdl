@@ -1,12 +1,9 @@
 layout {
     gaps 21
-    center-focused-column "always"
+    center-focused-column "on-overflow"
     always-center-single-column
     empty-workspace-above-first
     default-column-display "normal"
-
-    background-color "#171717"
-    //fullscreen-backdrop-color "transparent" [FUTURE RELEASE]
 
     preset-column-widths {
         proportion 0.3
@@ -14,15 +11,11 @@ layout {
         proportion 0.8
     }
 
-    default-column-width {} // Empty for windows
+    default-column-width {}
 
     focus-ring {
         on
         width 3
-
-        active-gradient from="#43c6ac" to="#191654" angle=45
-        inactive-gradient from="#134e5e" to="#71b280" angle=45
-        urgent-gradient from="#71b280" to="#43c6ac" angle=45
     }
 
     shadow {
@@ -31,7 +24,6 @@ layout {
         spread 3
         offset x=0 y=6
         draw-behind-window true
-        color "#0a0612b0"
     }
 
     tab-indicator {
@@ -40,6 +32,5 @@ layout {
 
     insert-hint {
         on
-        gradient from="#43c6ac33" to="#19165433" angle=45
     }
 }

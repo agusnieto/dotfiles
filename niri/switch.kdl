@@ -1,4 +1,4 @@
 switch-events {
-    //lid-close { spawn "notify-send" "The laptop lid is closed!"; }
+    lid-close { spawn "niri" "msg" "action" "power-off-monitors"; }
     //lid-open { spawn "notify-send" "The laptop lid is open!"; }
 }

@@ -12,3 +12,4 @@ include "rules.kdl"
 
 include "misc.kdl"
 
+include "colors.kdl"

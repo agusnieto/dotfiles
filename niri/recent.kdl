@@ -3,8 +3,6 @@ recent-windows {
     open-delay-ms 100
 
     highlight {
-        active-color "#43c6ac"
-        urgent-color "#c76b98"
         padding 24
         corner-radius 6
     }
