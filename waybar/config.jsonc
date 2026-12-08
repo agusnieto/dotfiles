@@ -9,7 +9,9 @@
     "layer": "top",
     "position": "top",
 
-    //"height": 30,
+    // waybar computes the bar height from THIS key, not from CSS: min-height on
+    // window#waybar does not feed the calculation, which is why the warning stayed.
+    "height": 32,
     // "width": 3200,
     //"spacing": 4,
     
@@ -22,8 +24,16 @@
     ],
 
     "modules-right": [
-        "tray",
+        "idle_inhibitor",
+        "bluetooth",
+        "network",
+        "wireplumber#sink",
+        "wireplumber#source",        
         "backlight",
+        "privacy",
+        "tray",
+        "power-profiles-daemon",
         "battery",
+        "custom/power",
     ],
 }

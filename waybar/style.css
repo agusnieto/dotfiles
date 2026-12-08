@@ -20,6 +20,7 @@ window#waybar {
     color: #ffffff;
     transition-property: background-color;
     transition-duration: .5s;
+
 }
 
 window#waybar.hidden {
