@@ -5,6 +5,7 @@ environment {
 // Exec ........................................
 spawn-at-startup "polkit-gnome-authentication-agent-1"
 spawn-at-startup "sh" "-c" "wl-paste --watch cliphist store"
+spawn-at-startup "dunst"
 
 // Options ........................................
 prefer-no-csd
