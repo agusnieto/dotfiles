@@ -5,3 +5,10 @@ window-rule {
         xray false
     }
 }
+window-rule {
+    match app-id="Emacs"
+    default-column-width { proportion 0.8; }
+    background-effect {
+        xray false
+    }
+}

@@ -24,16 +24,16 @@
     ],
 
     "modules-right": [
-        "idle_inhibitor",
         "bluetooth",
         "network",
         "wireplumber#sink",
-        "wireplumber#source",        
+        "wireplumber#source",
         "backlight",
         "privacy",
-        "tray",
+        "idle_inhibitor",
         "power-profiles-daemon",
         "battery",
+        "tray",
         "custom/power",
     ],
 }
