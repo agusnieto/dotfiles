@@ -1,18 +1,13 @@
 @import "modules/backlight/backlight.css";
 @import "modules/battery/battery.css";
+@import "modules/bluetooth/bluetooth.css";
 @import "modules/clock/clock.css";
-@import "modules/cpu/cpu.css";
 @import "modules/idle/idle.css";
-@import "modules/keyboard/keyboard.css";
-@import "modules/media/media.css";
-@import "modules/memory/memory.css";
-@import "modules/mpd/mpd.css";
 @import "modules/network/network.css";
 @import "modules/profiles/profiles.css";
 @import "modules/privacy/privacy.css";
-@import "modules/pulseaudio/pulseaudio.css";
-@import "modules/temperature/temperature.css";
 @import "modules/tray/tray.css";
+@import "modules/wireplumber/wireplumber.css";
 
 * {
     font-family: "MonaspiceNe Nerd Font", "Font Awesome 7 Free", sans-serif;
