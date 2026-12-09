@@ -1,18 +1,10 @@
-#power-profiles-daemon {
-    padding-right: 15px;
-}
+/* Three states and one colour. Balanced and power-saver are ordinary and inherit
+   the bar; performance is the one that is expensive, so it is the one that is
+   visible. Amber and not red: red in this bar already means something is wrong,
+   and performance is a choice.
 
+   The example's padding-right: 15px is gone with the backgrounds — spacing
+   belongs to the bar, not to one module. */
 #power-profiles-daemon.performance {
-    background-color: #f53c3c;
-    color: #ffffff;
-}
-
-#power-profiles-daemon.balanced {
-    background-color: #2980b9;
-    color: #ffffff;
-}
-
-#power-profiles-daemon.power-saver {
-    background-color: #2ecc71;
-    color: #000000;
+    color: #f9a825;
 }

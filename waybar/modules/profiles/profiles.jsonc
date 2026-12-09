@@ -1,13 +1,24 @@
 {
     "power-profiles-daemon": {
+        // Three states, three glyphs, and only one of them earns a colour.
+        // The example mapped "default" and "performance" to the same icon, which
+        // made the module unable to tell the two states that matter apart.
         "format": "{icon}",
-        "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
-        "tooltip": true,
         "format-icons": {
-            "default": "",
-            "performance": "",
+            "default": "",
+            "performance": "",
             "balanced": "",
             "power-saver": ""
-        }
+        },
+
+        // The drivers are the reason this is a tooltip and not a format: nobody
+        // glances at a driver name.
+        "tooltip": true,
+        "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
+
+        // left: step through the three. right: straight back to ordinary, which
+        // is the action you want when you cannot remember what you set.
+        "on-click": "/home/neo/.config/niri/scripts/profile-cycle.sh",
+        "on-click-right": "powerprofilesctl set balanced"
     }
 }
