@@ -1,20 +1,23 @@
 /* Colour is the whole state model, and there is exactly one of it: the workspace
-   you are in is white, the ones you are not in are dim. No underline, no block —
-   the underline was a second signal for the same fact, and the block was the same
-   grey the clock used to wear.
+   you are in is white, the ones you are not in are dim. No underline and no block —
+   the underline was the global button:hover from the wiki, which lit up whichever
+   workspace the cursor was over and never the one you were in.
 
    Spacing, not dividers: a separator glyph is a character that means nothing and
-   eats a column of the bar. Padding and margin do the same work for free. */
+   eats a column of the bar. */
 #workspaces button {
-    padding: 0 4px;
-    margin: 0 3px;
+    padding: 0 6px;
+    margin: 0 4px;
     background-color: transparent;
-    color: #6c7a89;
+    border: none;
     border-radius: 0;
+    box-shadow: none;
+    color: #6c7a89;
 }
 
 #workspaces button:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.07);
+    box-shadow: none;
 }
 
 #workspaces button.active,
@@ -26,12 +29,12 @@
     color: #eb4d4b;
 }
 
-/* Only reachable when the focused workspace is the empty one. */
+/* Only reachable if the focused workspace is empty and hide-empty is ever turned
+   back off. */
 #workspaces button.empty {
     color: #3a4250;
 }
 
-#window,
 #workspaces {
     margin: 0 4px;
 }
