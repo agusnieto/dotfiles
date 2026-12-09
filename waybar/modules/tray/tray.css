@@ -1,7 +1,6 @@
-#tray {
-    background-color: #2980b9;
-}
-
+/* The tray is where other people's apps live, so it gets no background of its
+   own on a transparent bar. The only thing up here that earns a block is an
+   alert, and needs-attention is the one alert the tray can raise. */
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
@@ -9,4 +8,6 @@
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
     background-color: #eb4d4b;
+    border-radius: 4px;
+    padding: 0 2px;
 }

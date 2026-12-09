@@ -1,10 +1,16 @@
 {
     "tray": {
-        // "icon-size": 21,
-        "spacing": 10,
-        // "icons": {
-            //   "blueman": "bluetooth",
-            //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-            // }
+        // Applets, not decoration. Programs that need a tray misbehave or crash
+        // without one, so this module is infrastructure: it has to be present and
+        // it has to be quiet.
+        // 16 keeps the icons on the same optical line as a 14px glyph; the wiki's
+        // 21 sits taller than the text.
+        "icon-size": 16,
+        "spacing": 8,
+
+        // An applet that is idling is not news. Passive items stay collapsed.
+        "show-passive-items": false,
+
+        "tooltip": true
     }
 }
