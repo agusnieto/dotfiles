@@ -1,17 +1,30 @@
 {
+    // Two instances, one module: the sink and the source are the same thing
+    // pointed at different nodes, so they share an id and differ by class.
     "wireplumber#sink": {
-        "format": "{volume}% {icon}",
-        "format-muted": "󰅶",
-        "format-icons": ["", "", ""],
-        "on-click": "helvum",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        // Glyph only. The three levels already say roughly where the volume is,
+        // and the number is in the tooltip for when you stop to look.
+        "format": "{icon}",
+        "format-muted": "󰖁",
+        "format-icons": ["󰕾", "󰕿", "󰖀"],
+        "tooltip": true,
+        "tooltip-format": "{node_name}\n{volume}%",
+
+        // The example's on-click was "helvum", which is not installed on this
+        // machine — a click target that opened nothing. Mute is a command and
+        // works today; a mixer belongs on the right click when one is chosen.
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step": 5
     },
+
     "wireplumber#source": {
         "node-type": "Audio/Source",
-        "format": "{volume}% ",
+        "format": "{icon}",
         "format-muted": "",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "format-icons": [""],
+        "tooltip": true,
+        "tooltip-format": "{node_name}\n{volume}%",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
         "scroll-step": 5
     }
 }

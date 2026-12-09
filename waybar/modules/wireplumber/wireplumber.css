@@ -1,8 +1,10 @@
-#wireplumber {
-    background-color: #fff0f5;
-    color: #000000;
-}
+/* Muted is the only state worth a colour, and the colour is "quieter", not
+   "wrong": dim, the same as a disconnected network. The glyph already changes to
+   the crossed one, so the colour is a second, cheaper signal rather than the
+   only one.
 
+   No backgrounds. The two pale pink blocks the example shipped were the loudest
+   thing on a transparent bar. */
 #wireplumber.muted {
-    background-color: #f53c3c;
+    color: #6c7a89;
 }
