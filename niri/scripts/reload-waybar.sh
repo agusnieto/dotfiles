@@ -2,6 +2,19 @@
 set -u
 
 log=/tmp/waybar.log
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/waybar
+
+# waybar's GTK side has no @import-glob, so style.css has to list every module by
+# hand — and a hand-maintained list of eleven entries misses one silently: no
+# error, no warning, a stylesheet that just doesn't apply. niri.css was missing for
+# an entire afternoon. So the list gets checked here, before the bar is restarted,
+# where the cost is a line of output instead of an evening.
+missing=
+for dir in "$conf"/modules/*/; do
+    m=$(basename "$dir")
+    grep -q "modules/$m/$m.css" "$conf/style.css" || missing="$missing $m"
+done
+[ -n "$missing" ] && printf 'waybar: module css not imported in style.css:%s\n' "$missing" >&2
 
 killall waybar 2>/dev/null
 
