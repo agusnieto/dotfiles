@@ -1,7 +1,6 @@
-#privacy {
-    padding: 0;
-}
-
+/* No outer padding here: the bar sets the spacing around every module, and a module
+   that zeroes it is overriding a decision it does not own. What is left is spacing
+   *inside* the module, between its items. */
 #privacy-item {
     padding: 0 5px;
     color: white;

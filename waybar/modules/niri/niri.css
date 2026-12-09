@@ -7,7 +7,6 @@
    eats a column of the bar. */
 #workspaces button {
     padding: 0 6px;
-    margin: 0 4px;
     background-color: transparent;
     border: none;
     border-radius: 0;
@@ -47,14 +46,4 @@
    back off. */
 #workspaces button.empty {
     color: #3a4250;
-}
-
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
 }
