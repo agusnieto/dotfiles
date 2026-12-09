@@ -1,7 +1,8 @@
 {
     "idle_inhibitor": {
-        // One glyph, two temperatures. The cup is the whole joke and the whole
-        // information: filled in when something is holding the machine awake.
+        // One glyph, two temperatures. The cup is the joke; the colour is the
+        // information. The icon is identical in both states on purpose, so the
+        // only thing that moves is the one thing worth noticing.
         //
         // No on-click needed — the module toggles its own state when clicked; a
         // command here would run alongside the toggle, not instead of it.
