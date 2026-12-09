@@ -1,9 +1,13 @@
 {
     "clock": {
-        // Time is the glance. The date is the alt — clicking the module toggles
-        // between them, which is the cheapest second reading on the whole bar.
+        // Time only. There was a format-alt here (the date) and this build has no
+        // click that toggles it, so it was config nothing could reach — the same
+        // category as a state no style reads.
+        //
+        // "format-alt-click" exists in the binary and in no man page, which is a
+        // lead and not a fact. If we ever want the date on a click, that is the
+        // experiment to run first.
         "format": "{:%H:%M}",
-        "format-alt": "{:%a %-d %b}",
 
         // The ask: a month, with today in it. Nobody needs this on the bar, and
         // everybody needs it about once a day.
