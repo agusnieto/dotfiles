@@ -1,17 +1,22 @@
 {
     "battery": {
+        // The one number this bar shows, and it was agreed on purpose: capacity is
+        // not a glance you can get from the glyph alone once the glyph is one of
+        // five shapes. Everything else about the battery is an ask, so it is here
+        // and in the tooltip, and nowhere else.
+        "format": "{capacity}% {icon}",
+        "format-icons": ["", "", "", "", ""],
+
+        // Critical only. A warning state at 30 was in the example and nothing
+        // styled it — a state nobody reads is a rule with no reader. And the
+        // number is already on the screen; 30% is legible without a colour.
         "states": {
-            // "good": 95,
-            "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% 󰃨",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
+
+        // The ask: time, cycles, health. All three change slowly and none of them
+        // belongs in a format somebody reads forty times a day.
+        "tooltip": true,
+        "tooltip-format": "{capacity}% · {timeTo}\n{cycles} cycles · {health}% health"
     }
 }

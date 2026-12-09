@@ -1,27 +1,14 @@
-#battery {
-    background-color: #ffffff;
-    color: #000000;
+/* Two rules, both transient. Charging is green because it is a state that will
+   end; full is not coloured at all, because a laptop on a desk is at 100% all day
+   and a permanent colour is a permanent interruption.
+
+   Critical is red and it does not blink. The example animated it between white
+   and red at half a second — a strobe on a transparent bar, at night, for a fact
+   that the glyph and the number already state twice. */
+#battery.charging {
+    color: #26A65B;
 }
 
-#battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #26A65B;
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: #000000;
-    }
-}
-
-/* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
-    background-color: #f53c3c;
-    color: #ffffff;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    color: #eb4d4b;
 }
