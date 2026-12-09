@@ -1,9 +1,19 @@
 {
     "idle_inhibitor": {
+        // One glyph, two temperatures. The cup is the whole joke and the whole
+        // information: filled in when something is holding the machine awake.
+        //
+        // No on-click needed — the module toggles its own state when clicked; a
+        // command here would run alongside the toggle, not instead of it.
         "format": "{icon}",
         "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
+            "activated": "",
+            "deactivated": ""
+        },
+
+        // The inhibitor is the thing worth seeing, because it is the state that
+        // will surprise you at 3am when the screen refuses to lock.
+        "tooltip": true,
+        "tooltip-format": "{state}"
     }
 }

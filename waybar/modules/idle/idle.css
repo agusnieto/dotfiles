@@ -1,8 +1,13 @@
+/* No backgrounds. The example had a dark block when off and a bright light block
+   when on, which is inverted twice: it shouts about the ordinary state and spends
+   the loudest colour in the palette on "nothing is happening".
+
+   Amber means "you switched something on deliberately" in this bar — the same
+   meaning it has on the power profile — and dim means an override is off. */
 #idle_inhibitor {
-    background-color: #2d3436;
+    color: #6c7a89;
 }
 
 #idle_inhibitor.activated {
-    background-color: #ecf0f1;
-    color: #2d3436;
+    color: #f9a825;
 }
