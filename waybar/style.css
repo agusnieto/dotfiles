@@ -54,17 +54,6 @@ window#waybar.hidden {
 #idle_inhibitor,
 #power-profiles-daemon,
 #tray {
-    padding: 0 5px;
+    padding: 0 9px;
 }
 
-/* The ends of the bar get no padding. Space between the bar edge and the first
-   module belongs to the bar, not to whichever module happens to be first — which
-   is why these are structural: the right end is whatever is last, and today that
-   is the tray, which is empty and will stop being empty eventually. */
-.modules-left > widget:first-child > #workspaces {
-    padding-left: 0;
-}
-
-.modules-right > widget:last-child > #tray {
-    padding-right: 0;
-}

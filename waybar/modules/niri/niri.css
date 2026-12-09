@@ -6,7 +6,7 @@
    Spacing, not dividers: a separator glyph is a character that means nothing and
    eats a column of the bar. */
 #workspaces button {
-    padding: 0 6px;
+    padding: 0 9px;
     background-color: transparent;
     border: none;
     border-radius: 0;
