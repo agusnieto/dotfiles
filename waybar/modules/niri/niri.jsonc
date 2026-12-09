@@ -1,23 +1,34 @@
 {
     "niri/workspaces": {
-        "format": "{icon} {windows}",
+        // No numbers anywhere. niri has no fixed workspace indexes — scrolling
+        // creates and destroys them — and nothing in the keybinds goes "to index N",
+        // so a digit in the bar would name something that does not exist.
+        //
+        // The module answers two questions and only two: what is open in there, and
+        // which one you are standing in. The first is {windows}; the second is the
+        // underline in the css, on the button's own .active/.focused class.
+        "format": "{windows}{icon}",
         "format-window-separator": " ",
+
+        // An application the rewrite map has never heard of still has to look like
+        // a window rather than like nothing at all.
         "window-rewrite-default": "",
         "window-rewrite": {
+            "app_id<Emacs>": "",
             "app_id<firefox>": "",
-            "app_id<dolphin>": "",
-            "app_id<org.gnome.Nautilus>": "",
             "app_id<thunar>": "",
             "app_id<foot>": ""
         },
+
+        // The icon carries one thing only: whether the workspace is empty. Everything
+        // else is already said by the window glyphs, so a second marker there would be
+        // the same fact twice.
         "format-icons": {
-            "1": "1",
-            "2": "2",
-            "3": "3",
-            "4": "4",
-            "5": "5",
-            "active": "",
-            "default": ""
+            "default": "",
+            "focused": "",
+            "active": "",
+            "urgent": "",
+            "empty": ""
         }
     }
 }
