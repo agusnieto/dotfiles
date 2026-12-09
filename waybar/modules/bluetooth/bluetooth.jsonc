@@ -1,22 +1,28 @@
 {
     "bluetooth": {
-    	// "controller": "controller1", // specify the alias of the controller if there are more than 1 on the system
-    	"format": " {status}",
-    	"format-disabled": "", // an empty format will hide the module
-    	"format-connected": " {num_connections} connected",
-    	"tooltip-format": "{controller_alias}\t{controller_address}",
-    	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-    	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
-    },
-    // Neo: Here are 2 options that are cool from the wiki    
-    "bluetooth": {
-    	"format": " {status}",
-    	"format-connected": " {device_alias}",
-    	"format-connected-battery": " {device_alias} {device_battery_percentage}%",
-    	// "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
-    	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-    	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-    	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    	"tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+        // Glyph only. {status} is a word — "on", "off" — and the glyph already
+        // says it. An empty format hides the module, and a hidden module has no
+        // click target, so every state keeps a glyph and goes dim in the CSS.
+        "format": "󰂯",
+        "format-on": "󰂯",
+        "format-off": "󰂯",
+        "format-disabled": "󰂯",
+        // No controller in the machine at all: a different glyph, not a dim one.
+        "format-no-controller": "󰂲",
+
+        // The alias is the only thing worth a glance: a name you recognise, not
+        // a count. "2 connected" is something you ask for.
+        "format-connected": "󰂱 {device_alias}",
+
+        // Battery lives in the tooltip. It changes slowly and it is not a glance;
+        // the number is there the moment you stop to look.
+        "tooltip-format": "{controller_alias}",
+        "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+
+        // left: pair it. right: kill the radio and stop thinking about it.
+        "on-click": "foot -e bluetui",
+        "on-click-right": "rfkill toggle bluetooth"
     }
 }

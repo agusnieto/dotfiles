@@ -1,0 +1,7 @@
+/* State is a colour, not a word. Everything that is not working is dim, and the
+   glyph says which kind of not-working it is. */
+#bluetooth.disabled,
+#bluetooth.off,
+#bluetooth.no-controller {
+    color: #6c7a89;
+}
