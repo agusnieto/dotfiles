@@ -8,6 +8,10 @@
         // which one you are standing in. The first is {windows}; the second is the
         // underline in the css, on the button's own .active/.focused class.
         "format": "{windows}{icon}",
+
+        // The empty workspace niri keeps at the ends of the column is a place you
+        // could go, not a thing that exists. It was noise on every glance.
+        "hide-empty": true,
         "format-window-separator": " ",
 
         // An application the rewrite map has never heard of still has to look like
@@ -20,9 +24,10 @@
             "app_id<foot>": ""
         },
 
-        // The icon carries one thing only: whether the workspace is empty. Everything
-        // else is already said by the window glyphs, so a second marker there would be
-        // the same fact twice.
+        // Every state icon is empty: the window glyphs say what is in a workspace,
+        // and the css says which one you are in. The one state that has no glyphs of
+        // its own keeps a dot, so an empty workspace is still visible when it is the
+        // focused one.
         "format-icons": {
             "default": "",
             "focused": "",

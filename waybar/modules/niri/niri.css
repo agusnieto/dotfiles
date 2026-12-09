@@ -1,13 +1,15 @@
-/* No blocks on any workspace button. The current one is marked with an underline,
-   which is the smallest mark that survives being glanced at, and it costs no width
-   on a bar where the left edge matters.
+/* Colour is the whole state model, and there is exactly one of it: the workspace
+   you are in is white, the ones you are not in are dim. No underline, no block —
+   the underline was a second signal for the same fact, and the block was the same
+   grey the clock used to wear.
 
-   The empty workspace keeps a dot so there is something to click and something to
-   see below your position — dim, because a free spot is not news. */
+   Spacing, not dividers: a separator glyph is a character that means nothing and
+   eats a column of the bar. Padding and margin do the same work for free. */
 #workspaces button {
-    padding: 0 5px;
+    padding: 0 4px;
+    margin: 0 3px;
     background-color: transparent;
-    color: #ffffff;
+    color: #6c7a89;
     border-radius: 0;
 }
 
@@ -17,14 +19,14 @@
 
 #workspaces button.active,
 #workspaces button.focused {
-    box-shadow: inset 0 -3px #ffffff;
+    color: #ffffff;
 }
 
 #workspaces button.urgent {
     color: #eb4d4b;
-    box-shadow: inset 0 -3px #eb4d4b;
 }
 
+/* Only reachable when the focused workspace is the empty one. */
 #workspaces button.empty {
     color: #3a4250;
 }
