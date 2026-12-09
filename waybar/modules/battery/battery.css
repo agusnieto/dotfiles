@@ -5,6 +5,7 @@
    Critical is red and it does not blink. The example animated it between white
    and red at half a second — a strobe on a transparent bar, at night, for a fact
    that the glyph and the number already state twice. */
+
 #battery.charging {
     color: #26A65B;
 }

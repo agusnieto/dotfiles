@@ -54,6 +54,11 @@ window#waybar.hidden {
 #idle_inhibitor,
 #power-profiles-daemon,
 #tray {
-    padding: 0 9px;
+    padding: 0 10px;
+}
+
+/* Last module margin against screen */
+#battery {
+    margin: 0 9px;
 }
 
