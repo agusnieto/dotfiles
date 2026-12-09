@@ -12,6 +12,9 @@
     border: none;
     border-radius: 0;
     box-shadow: none;
+    /* GTK draws a button's default look as background-image, not background-color,
+       so transparent alone still leaves the theme's white block showing through. */
+    background-image: none;
     color: #6c7a89;
 }
 
@@ -22,6 +25,7 @@
    being pointed at, or switched on, deliberately. */
 #workspaces button:hover {
     background-color: transparent;
+    background-image: none;
     box-shadow: none;
     color: #f9a825;
 }
