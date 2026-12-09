@@ -43,7 +43,6 @@ window#waybar.hidden {
    padding on `widget` alone does not reliably reach the id. It is a list somebody
    has to maintain: when a module is added, it goes here, or it will be the one
    module with no air around it. */
-#workspaces,
 #clock,
 #battery,
 #bluetooth,
@@ -55,6 +54,14 @@ window#waybar.hidden {
 #power-profiles-daemon,
 #tray {
     padding: 0 10px;
+}
+
+/* The one module that takes no padding of its own. Its buttons already carry the
+   space, so giving the module padding too counts it twice: the first glyph would
+   sit 29px from the screen edge while the last glyph on the right sits 20px, and no
+   margin can fix that because the extra nine pixels are inside a button. */
+#workspaces {
+    padding: 0;
 }
 
 /* The two ends of the bar. On the boxes, not on a module: the left end is the
