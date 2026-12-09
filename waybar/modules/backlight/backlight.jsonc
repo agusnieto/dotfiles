@@ -1,8 +1,19 @@
 {
     "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
+        // Icon only. The percentage is an ask, so it lives in the tooltip: nobody
+        // reads a number to know whether the screen is dim or bright.
+        //
+        // {icon_exp} and not {icon}: the icons are chosen against a power-curve
+        // adjusted percentage, which matches perceived brightness. With {icon} the
+        // steps are perceptually bunched at the top, because 50% device brightness
+        // is nowhere near 50% of what you see.
+        "format": "{icon_exp}",
         "format-icons": ["", "", "", "", "", "", "", "", ""],
+
+        "tooltip": true,
+        "tooltip-format": "{percent}%",
+
+        // Never let a scroll land on zero: 0% is a black screen that still looks on.
         "min-brightness": 1
     }
 }
