@@ -1,11 +1,27 @@
 {
     "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "format-linked": "{ifname} (No IP) 󰊗",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        // Icon only. The name, the signal and the address are all things you ask
+        // for, not things you glance at — so they live in the tooltip.
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        // Not empty: an empty format hides the module, and a hidden module has no
+        // click target. Disconnected stays present and goes quiet in the CSS.
+        "format-disconnected": "󰤭",
+        // airplane mode is its own state: the radio is gone, not the network.
+        // The example had this as "", which hides the module entirely.
+        "format-disabled": "󰀝",
+
+        // weak to strong
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+
+        "tooltip-format-wifi": "{essid}\n{signalStrength}% · {ipaddr}/{cidr}\nvia {gwaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "no network",
+        "tooltip-format-disabled": "wifi disabled",
+
+        // left: configure it. right: turn both radios off and stop thinking about it.
+        "on-click": "foot -e nmtui",
+        "on-click-right": "/home/neo/.config/niri/scripts/airplane.sh"
     }
 }
