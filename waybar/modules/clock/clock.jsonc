@@ -11,7 +11,13 @@
 
         // The ask: a month, with today in it. Nobody needs this on the bar, and
         // everybody needs it about once a day.
+        //
+        // The big line is the weekday, not the month: {calendar} already prints
+        // its own month-and-year header one line below, so the loudest line in the
+        // tooltip was repeating the quietest one. And "Wednesday 9" is the only
+        // thing a calendar grid cannot tell you — it shows the days, not which one
+        // is the one you are standing in.
         "tooltip": true,
-        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+        "tooltip-format": "<big>{:%A %-d}</big>\n<tt><small>{calendar}</small></tt>"
     }
 }
