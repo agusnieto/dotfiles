@@ -17,7 +17,12 @@
         // tooltip was repeating the quietest one. And "Wednesday 9" is the only
         // thing a calendar grid cannot tell you — it shows the days, not which one
         // is the one you are standing in.
+        //
+        // %d and not %-d: this clock is the C++20 chrono implementation and %-d is
+        // a glibc strftime extension, so it throws and the whole tooltip comes
+        // back empty. C++20 has no unpadded day — %e is the space-padded one if the
+        // leading zero ever stops being fine.
         "tooltip": true,
-        "tooltip-format": "<big>{:%A %-d}</big>\n<tt><small>{calendar}</small></tt>"
+        "tooltip-format": "<big>{:%A %d}</big>\n<tt><small>{calendar}</small></tt>"
     }
 }
