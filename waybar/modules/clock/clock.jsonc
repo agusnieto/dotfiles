@@ -2,8 +2,8 @@
     "clock": {
         // Time is the glance. The date is the alt — clicking the module toggles
         // between them, which is the cheapest second reading on the whole bar.
-        "format": "{:%H:%M}",
-        "format-alt": "{:%a %d %b}",
+        "format": "{:%a %-d, %H:%M}",
+        "format-alt": "{:%d %m %Y}",
 
         // The ask: a month, with today in it. Nobody needs this on the bar, and
         // everybody needs it about once a day.
