@@ -34,3 +34,25 @@ window#waybar.hidden {
     opacity: 0.2;
 }
 
+/* Spacing is the bar's business, not a module's. Every module gets the same
+   breathing room from one place, so none of them has to know how wide its
+   neighbours are — and a module that forgets to set padding stops being a module
+   that looks broken.
+
+   The list is explicit because waybar's widget tree is box > widget > #id, so
+   padding on `widget` alone does not reliably reach the id. It is a list somebody
+   has to maintain: when a module is added, it goes here, or it will be the one
+   module with no air around it. */
+#workspaces,
+#clock,
+#battery,
+#bluetooth,
+#network,
+#wireplumber,
+#backlight,
+#privacy,
+#idle_inhibitor,
+#power-profiles-daemon,
+#tray {
+    padding: 0 5px;
+}
