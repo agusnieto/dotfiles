@@ -57,8 +57,15 @@ window#waybar.hidden {
     padding: 0 10px;
 }
 
-/* Last module margin against screen */
-#battery {
-    margin: 0 9px;
+/* The two ends of the bar. On the boxes, not on a module: the left end is the
+   left box and the right end is the right box no matter what is inside them, so
+   this survives modules being added, removed or reordered — which a #battery
+   margin does not. */
+.modules-left {
+    margin-left: 10px;
+}
+
+.modules-right {
+    margin-right: 10px;
 }
 
