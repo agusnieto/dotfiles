@@ -27,9 +27,9 @@
     background-color: transparent;
     background-image: none;
     box-shadow: none;
-    /* The theme compiles a slow white bloom onto hovered buttons and it is not on
-       disk to read, so this is the first of two candidates. If the bloom survives,
-       the other one is outline: none. */
+    /* The slow white bloom on hover was text-shadow, from the theme compiled into a
+       GResource — the last thing holding it there, after background-image, box-shadow
+       and border were all none. */
     text-shadow: none;
     color: #f9a825;
 }
