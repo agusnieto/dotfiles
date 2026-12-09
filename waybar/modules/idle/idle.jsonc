@@ -14,7 +14,10 @@
 
         // The inhibitor is the thing worth seeing, because it is the state that
         // will surprise you at 3am when the screen refuses to lock.
+        // No plain "tooltip-format" key here — this module only takes the two
+        // state variants, and a key it does not know is silently dropped.
         "tooltip": true,
-        "tooltip-format": "{state}"
+        "tooltip-format-activated": "keeping the screen awake",
+        "tooltip-format-deactivated": "idle timers active"
     }
 }
