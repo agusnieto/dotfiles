@@ -14,9 +14,18 @@
             "critical": 15
         },
 
-        // The ask: time, cycles, health. All three change slowly and none of them
-        // belongs in a format somebody reads forty times a day.
+        // The bar already shows the capacity, so repeating it here is a duplicate
+        // of the one number on screen. What the bar cannot say is the *direction*:
+        // a full glyph at 100% looks the same whether it is holding or filling.
+        //
+        // Four keys instead of one, because {timeTo} renders as "Full" when the
+        // battery is full — so "status · timeTo" would print "full · full" in the
+        // state this machine sits in all day. Per-status tooltips exist for this,
+        // and the generic one catches "not charging" and anything unknown.
         "tooltip": true,
-        "tooltip-format": "{capacity}% · {timeTo}\n{cycles} cycles · {health}% health"
+        "tooltip-format": "{status}\n{cycles} cycles · {health}% health",
+        "tooltip-format-charging": "charging · {timeTo}\n{cycles} cycles · {health}% health",
+        "tooltip-format-discharging": "discharging · {timeTo}\n{cycles} cycles · {health}% health",
+        "tooltip-format-full": "full\n{cycles} cycles · {health}% health"
     }
 }
