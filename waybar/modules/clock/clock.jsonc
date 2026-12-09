@@ -1,7 +1,13 @@
 {
     "clock": {
-        // "timezone": "America/New_York",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
+        // Time is the glance. The date is the alt — clicking the module toggles
+        // between them, which is the cheapest second reading on the whole bar.
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b}",
+
+        // The ask: a month, with today in it. Nobody needs this on the bar, and
+        // everybody needs it about once a day.
+        "tooltip": true,
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
     }
 }

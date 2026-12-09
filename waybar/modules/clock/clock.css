@@ -1,3 +1,7 @@
-#clock {
-    background-color: #64727D;
-}
+/* No rules, and one deletion: the example gave the clock #64727D — the same grey
+   as an active workspace — so the busiest thing on the bar was wearing the colour
+   that means "this is where you are". A colour that means two things means
+   neither.
+
+   The clock is the one module that is always true and never wrong, so there is
+   nothing for a state colour to say. */
