@@ -13,7 +13,10 @@
         // The example's on-click was "helvum", which is not installed on this
         // machine — a click target that opened nothing. Mute is a command and
         // works today; a mixer belongs on the right click when one is chosen.
+        // left: mute, one command. right: the mixer, which is the only way to
+        // reach a specific device or stream without leaving the bar.
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "foot -e wiremix",
         "scroll-step": 5
     },
 
