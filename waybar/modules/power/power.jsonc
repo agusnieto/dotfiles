@@ -1,7 +1,0 @@
-{
-    "custom/power": {
-        "format": "⏻",
-        "tooltip": false,
-        "on-click": "/home/neo/.config/niri/scripts/session.sh"
-    }
-}
