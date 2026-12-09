@@ -1,6 +1,6 @@
-/* No rules. Brightness has no wrong state and no notable state — the only thing
-   it can be is "how much", and the icon set already carries that nine steps at a
-   time. The example's #90b1b1 was a background with nothing to say.
+/* No rules. Brightness has no wrong state and no notable state — the only thing it
+   can be is "how much", and the icon set already carries that in five steps. The
+   example's #90b1b1 was a background with nothing to say.
 
    A module needing no CSS is not an empty file: it is the finding that the module
    had no second question in it. */
