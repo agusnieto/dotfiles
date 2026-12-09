@@ -15,9 +15,15 @@
     color: #6c7a89;
 }
 
+/* Hover is a colour, not a box. A white block growing under the cursor was a shape
+   pretending to be information — and it also collided with the one meaning white
+   already has on this bar, which is "you are here". Amber is the palette's third
+   word, already spoken by the power profile and the idle inhibitor: something is
+   being pointed at, or switched on, deliberately. */
 #workspaces button:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: transparent;
     box-shadow: none;
+    color: #f9a825;
 }
 
 #workspaces button.active,
