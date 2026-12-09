@@ -4,6 +4,7 @@
 @import "modules/clock/clock.css";
 @import "modules/idle/idle.css";
 @import "modules/network/network.css";
+@import "modules/niri/niri.css";
 @import "modules/profiles/profiles.css";
 @import "modules/privacy/privacy.css";
 @import "modules/tray/tray.css";
