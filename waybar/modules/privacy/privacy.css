@@ -1,23 +1,11 @@
-/* No outer padding here: the bar sets the spacing around every module, and a module
-   that zeroes it is overriding a decision it does not own. What is left is spacing
-   *inside* the module, between its items. */
+/* One colour, and it is the one that already means "you switched something on":
+   amber. The example gave each type its own background — orange, green, blue, cyan
+   — which made four modules out of one and spent the whole palette on a single
+   fact. Presence is the signal; the icon says which kind.
+
+   Nothing here is ever visible when idle, so there is no "off" state to style:
+   these rules only exist while something is listening. */
 #privacy-item {
     padding: 0 5px;
-    color: white;
-}
-
-#privacy-item.screenshare {
-    background-color: #cf5700;
-}
-
-#privacy-item.audio-in {
-    background-color: #1ca000;
-}
-
-#privacy-item.audio-out {
-    background-color: #0069d4;
-}
-
-#privacy-item.location {
-    background-color: #00afff;
+    color: #f9a825;
 }

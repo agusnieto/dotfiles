@@ -1,35 +1,35 @@
 {
     "privacy": {
-    	"icon-spacing": 4,
-    	"icon-size": 18,
-    	"transition-duration": 250,
-    	"modules": [
-    		{
-    			"type": "screenshare",
-    			"tooltip": true,
-    			"tooltip-icon-size": 24
-    		},
-    		{
-    			"type": "audio-out",
-    			"tooltip": true,
-    			"tooltip-icon-size": 24
-    		},
-    		{
-    			"type": "audio-in",
-    			"tooltip": true,
-    			"tooltip-icon-size": 24
-    		},
-    		{
-    			"type": "location",
-    			"icon-name": "location-services-active-symbolic"
-    		}
-    	],
-    	"ignore-monitor": true,
-    	// "ignore": [
-    	// 	{
-    	// 	    "type": "audio-in",
-    	// 	    "name": "cava"
-    	// 	}
-    	// ]
+        // Two of the four types, because the other two are not privacy: audio-out
+        // fires whenever music plays (it was the blue block that appeared with a
+        // YouTube video), and location is never in use here. There is no camera
+        // type at all — the module watches PipeWire audio and screen capture.
+        //
+        // Nothing here is visible when idle, so the module is an absence until
+        // something is actually listening.
+        "icon-size": 16,
+        "icon-spacing": 5,
+        "transition-duration": 250,
+
+        "modules": [
+            {
+                // A GTK icon name, not a glyph: this key wants a themed icon. The
+                // symbolic ones take the css colour, which is what makes amber work.
+                "type": "screenshare",
+                "icon-name": "screen-shared-symbolic",
+                "tooltip": true,
+                "tooltip-icon-size": 24
+            },
+            {
+                "type": "audio-in",
+                "icon-name": "audio-input-microphone-symbolic",
+                "tooltip": true,
+                "tooltip-icon-size": 24
+            }
+        ],
+
+        // Volume meters and similar streams open an input stream without anybody
+        // listening. This keeps them out.
+        "ignore-monitor": true
     }
 }
