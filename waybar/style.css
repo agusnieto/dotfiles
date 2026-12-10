@@ -16,12 +16,17 @@
 }
 
 window#waybar {
-    background-color: rgba(43, 48, 59, 0.5);
-    border-bottom: 3px solid rgba(100, 114, 125, 0.5);
-    color: #ffffff;
-    transition-property: background-color;
-    transition-duration: .5s;
+    /* Near-black at 92%, and the last eight percent is not decoration: niri cannot
+       blur a layer surface, so there is no backdrop to hide behind. A bar at 50%
+       puts white glyphs over whatever the wallpaper happens to be, and the day it
+       is a white window they stop being readable. At 92% the value of the pixels
+       underneath stops mattering and the surface still has a little air in it.
 
+       No border and no transition: the border was the third appearance of the same
+       neutral, and the transition was waiting for a background change that never
+       happens. */
+    background-color: rgba(10, 11, 13, 0.92);
+    color: #ffffff;
 }
 
 /* The wiki's two `button` rules used to sit here, and they were the only workspace
