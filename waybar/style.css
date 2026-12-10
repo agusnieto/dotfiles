@@ -49,17 +49,18 @@ window#waybar.hidden {
 #network,
 #wireplumber,
 #backlight,
-#privacy,
 #idle_inhibitor,
 #power-profiles-daemon,
 #tray {
     padding: 0 10px;
 }
 
-/* The one module that takes no padding of its own. Its buttons already carry the
-   space, so giving the module padding too counts it twice: the first glyph would
-   sit 29px from the screen edge while the last glyph on the right sits 20px, and no
-   margin can fix that because the extra nine pixels are inside a button. */
+/* Container modules take no padding of their own: their items carry the space.
+   Workspaces is a box of buttons and privacy is a box of items, so giving either of
+   them module padding counts the space twice — the first glyph would sit 29px from
+   the screen edge while the last glyph on the right sits 20px, and no margin can fix
+   that because the extra pixels are inside a child. */
+#privacy,
 #workspaces {
     padding: 0;
 }

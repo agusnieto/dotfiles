@@ -8,7 +8,10 @@
         // Nothing here is visible when idle, so the module is an absence until
         // something is actually listening.
         "icon-size": 16,
-        "icon-spacing": 5,
+        // Zero, because the items carry their own padding: two items at 10px each
+        // side are 20px apart, which is exactly one structural gap, and this module
+        // takes no padding of its own to add to it.
+        "icon-spacing": 0,
         "transition-duration": 250,
 
         "modules": [
