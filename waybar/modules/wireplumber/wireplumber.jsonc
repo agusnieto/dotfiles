@@ -2,11 +2,16 @@
     // Two instances, one module: the sink and the source are the same thing
     // pointed at different nodes, so they share an id and differ by class.
     "wireplumber#sink": {
-        // Glyph only. The three levels already say roughly where the volume is,
-        // and the number is in the tooltip for when you stop to look.
+        // Glyph only. The levels say roughly where the volume is and the number is
+        // in the tooltip for when you stop to look.
+        //
+        // Three bands, not four. The fourth was volume-off — a speaker with a cross —
+        // which is the same picture as muted, so 0-25% and silenced looked alike and
+        // meant different things. The cross is kept for mute alone; quiet is a
+        // speaker with fewer waves.
         "format": "{icon}",
         "format-muted": "",
-        "format-icons": ["", "", "", ""],
+        "format-icons": ["", "", ""],
         "tooltip": true,
         "tooltip-format": "{node_name}\n{volume}%",
 
