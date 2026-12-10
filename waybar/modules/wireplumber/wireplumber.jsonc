@@ -5,13 +5,13 @@
         // Glyph only. The levels say roughly where the volume is and the number is
         // in the tooltip for when you stop to look.
         //
-        // Three bands, not four. The fourth was volume-off — a speaker with a cross —
-        // which is the same picture as muted, so 0-25% and silenced looked alike and
-        // meant different things. The cross is kept for mute alone; quiet is a
-        // speaker with fewer waves.
+        // Four bands, low to high, and the names in the font are misleading:
+        // nf-fa-volume_off (f026) is a speaker with NO waves, not a crossed one, so
+        // it reads as "very quiet" and not as "silenced". The only cross in the set
+        // is nf-fa-volume_xmark (eee8), which belongs to mute and to nothing else.
         "format": "{icon}",
         "format-muted": "",
-        "format-icons": ["", "", ""],
+        "format-icons": ["", "", "", ""],
         "tooltip": true,
         "tooltip-format": "{node_name}\n{volume}%",
 
