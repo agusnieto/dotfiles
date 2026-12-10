@@ -24,12 +24,15 @@
     ],
 
     "modules-right": [
+        // First on purpose: this one only exists while something is capturing, and
+        // in a right-anchored box an inserted widget shifts everything to its left.
+        // At the far left it grows into empty space and moves nothing.
+        "privacy",
         "bluetooth",
         "network",
         "wireplumber#sink",
         "wireplumber#source",
         "backlight",
-        "privacy",
         "idle_inhibitor",
         "power-profiles-daemon",
         "battery",
