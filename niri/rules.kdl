@@ -12,3 +12,20 @@ window-rule {
         xray false
     }
 }
+
+layer-rule {
+    match namespace="waybar"
+
+    background-effect {
+        blur true
+        xray false
+    }
+
+    popups {
+            background-effect {
+            blur true
+            xray false
+        }
+    }
+
+}
