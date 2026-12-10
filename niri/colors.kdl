@@ -1,37 +1,37 @@
 layout {
-    background-color "#171717"
+    background-color "#151011"
     //fullscreen-backdrop-color "transparent" [FUTURE RELEASE]
 
     focus-ring {
-        active-gradient from="#43c6ac" to="#191654" angle=45
-        inactive-gradient from="#2f5f58" to="#4e8c82" angle=45
-        urgent-gradient from="#9df3e2" to="#43c6ac" angle=45
+        active-gradient from="#c2436a" to="#35183f" angle=45
+        inactive-gradient from="#4a2a37" to="#74424f" angle=45
+        urgent-gradient from="#ff9ab0" to="#c2436a" angle=45
     }
 
     shadow {
-        color "#060a0ab0"
+        color "#0a0507c0"
     }
 
     insert-hint {
-        gradient from="#43c6ac33" to="#19165433" angle=45
+        gradient from="#c2436a33" to="#35183f33" angle=45
     }
 }
 
 overview {
-    backdrop-color "#0f0f11"
+    backdrop-color "#0c0809"
 
     workspace-shadow {
-        color "#000000a0"
+        color "#080405b0"
     }
 }
 
 output "eDP-1" {
-    backdrop-color "#0f0f11"
+    backdrop-color "#0c0809"
 }
 
 recent-windows {
     highlight {
-        active-color "#43c6ac"
-        urgent-color "#9df3e2"
+        active-color "#c2436a"
+        urgent-color "#ff9ab0"
     }
 }
