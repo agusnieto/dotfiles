@@ -11,6 +11,13 @@
         // An applet that is idling is not news. Passive items stay collapsed.
         "show-passive-items": false,
 
+        // TODO when the first applet appears: the tray is a *container*, like
+        // workspaces and privacy, but it is still configured like a label — it takes
+        // the 10px module padding from style.css *and* spaces icons with this
+        // `spacing`. Privacy and workspaces space their items with css padding
+        // instead. If the icons do not sit evenly against their neighbours, drop the
+        // module padding from #tray in style.css and let the icons carry it.
+
         "tooltip": true
     }
 }
