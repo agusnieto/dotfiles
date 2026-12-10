@@ -1,6 +1,6 @@
+@define-color bg     #171717;
 @define-color fg     #e6e9e8;
 @define-color fg-dim #8d9a97;
 @define-color notice #f9a825;
 @define-color urgent #9df3e2;
 @define-color accent #43c6ac;
-@define-color surface rgba(23, 23, 23, 0.55);

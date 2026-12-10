@@ -29,7 +29,7 @@ window#waybar {
 
        No border and no transition: the border was the third appearance of the same
        neutral, and the transition waited for a background change that never comes. */
-    background-color: @surface;
+    background-color: alpha(@bg, 0.55);
     color: @fg;
 }
 
