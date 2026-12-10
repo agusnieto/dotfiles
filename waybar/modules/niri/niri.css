@@ -30,7 +30,7 @@
        GResource — the last thing holding it there, after background-image, box-shadow
        and border were all none. */
     text-shadow: none;
-    color: #f9a825;
+    color: @notice;
 }
 
 #workspaces button.active,
