@@ -87,7 +87,7 @@ window#waybar.hidden {
 }
 
 tooltip {
-    background-color: alpha(@bg, 0.6);
+    background-color: alpha(@bg, 0.55);
     border: none;
     border-radius: 0;
     color: @fg;
