@@ -3,5 +3,5 @@
 #network.disconnected,
 #network.disabled,
 #network.linked {
-    color: #6c7a89;
+    color: @fg-dim;
 }

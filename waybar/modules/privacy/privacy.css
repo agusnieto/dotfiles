@@ -7,5 +7,5 @@
    these rules only exist while something is listening. */
 #privacy-item {
     padding: 0 10px;
-    color: #f9a825;
+    color: @notice;
 }

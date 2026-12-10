@@ -5,9 +5,9 @@
    Amber means "you switched something on deliberately" in this bar — the same
    meaning it has on the power profile — and dim means an override is off. */
 #idle_inhibitor {
-    color: #6c7a89;
+    color: @fg-dim;
 }
 
 #idle_inhibitor.activated {
-    color: #f9a825;
+    color: @notice;
 }

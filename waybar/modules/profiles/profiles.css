@@ -6,5 +6,5 @@
    The example's padding-right: 15px is gone with the backgrounds — spacing
    belongs to the bar, not to one module. */
 #power-profiles-daemon.performance {
-    color: #f9a825;
+    color: @notice;
 }

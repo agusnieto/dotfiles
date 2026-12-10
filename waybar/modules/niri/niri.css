@@ -14,7 +14,7 @@
     /* GTK draws a button's default look as background-image, not background-color,
        so transparent alone still leaves the theme's white block showing through. */
     background-image: none;
-    color: #6c7a89;
+    color: @fg-dim;
 }
 
 /* Hover is a colour, not a box. A white block growing under the cursor was a shape
@@ -35,15 +35,10 @@
 
 #workspaces button.active,
 #workspaces button.focused {
-    color: #ffffff;
+    color: @fg;
 }
 
 #workspaces button.urgent {
-    color: #eb4d4b;
+    color: @urgent;
 }
 
-/* Only reachable if the focused workspace is empty and hide-empty is ever turned
-   back off. */
-#workspaces button.empty {
-    color: #3a4250;
-}

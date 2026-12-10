@@ -7,7 +7,7 @@
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+    background-color: @urgent;
     border-radius: 4px;
     padding: 0 2px;
 }

@@ -7,9 +7,9 @@
    that the glyph and the number already state twice. */
 
 #battery.charging {
-    color: #26A65B;
+    color: @accent;
 }
 
 #battery.critical:not(.charging) {
-    color: #eb4d4b;
+    color: @urgent;
 }

@@ -6,5 +6,5 @@
    No backgrounds. The two pale pink blocks the example shipped were the loudest
    thing on a transparent bar. */
 #wireplumber.muted {
-    color: #6c7a89;
+    color: @fg-dim;
 }
