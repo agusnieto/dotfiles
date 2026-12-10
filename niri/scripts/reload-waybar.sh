@@ -16,6 +16,11 @@ for dir in "$conf"/modules/*/; do
 done
 [ -n "$missing" ] && printf 'waybar: module css not imported in style.css:%s\n' "$missing" >&2
 
+# Colours come from the generated colors.css. A hex literal in a property value
+# means somebody typed a colour instead of naming a role.
+literal=$(grep -rnE ':[[:space:]]*#[0-9a-fA-F]{3,8}' "$conf"/modules/*/*.css "$conf"/style.css 2>/dev/null)
+[ -n "$literal" ] && printf 'waybar: colour literal outside colors.css:\n%s\n' "$literal" >&2
+
 killall waybar 2>/dev/null
 
 # Wait for it to actually be gone before starting the new one, or the new
