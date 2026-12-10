@@ -16,16 +16,18 @@
 }
 
 window#waybar {
-    /* Near-black at 92%, and the last eight percent is not decoration: niri cannot
-       blur a layer surface, so there is no backdrop to hide behind. A bar at 50%
-       puts white glyphs over whatever the wallpaper happens to be, and the day it
-       is a white window they stop being readable. At 92% the value of the pixels
-       underneath stops mattering and the surface still has a little air in it.
+    /* Dark glass. The blur comes from niri, not from here — `layer-rule` in
+       niri/rules.kdl matches this surface by namespace and blurs what is behind it,
+       which is what makes transparency safe: the backdrop is smeared into an even
+       dark field instead of being whatever window happens to be underneath.
+
+       So the alpha does not have to carry legibility any more. 0.55 is dark enough
+       that white glyphs win against a bright window through the blur, and light
+       enough that the wallpaper is visibly there.
 
        No border and no transition: the border was the third appearance of the same
-       neutral, and the transition was waiting for a background change that never
-       happens. */
-    background-color: rgba(10, 11, 13, 0.92);
+       neutral, and the transition waited for a background change that never comes. */
+    background-color: rgba(10, 11, 13, 0.55);
     color: #ffffff;
 }
 
