@@ -17,6 +17,8 @@
     font-size: 14px;
 }
 
+/* Two numbers for surfaces, and no others: 0.55 alpha for anything translucent,
+   5px radius for anything floating. An edge or a row stays square. */
 window#waybar {
     /* Dark glass. The blur comes from niri, not from here — `layer-rule` in
        niri/rules.kdl matches this surface by namespace and blurs what is behind it,
