@@ -7,7 +7,12 @@
         //
         // Nothing here is visible when idle, so the module is an absence until
         // something is actually listening.
-        "icon-size": 16,
+        // 14, not 16 like the tray icons: the spacing scale on this bar is written
+        // in units of the font size, so an item sized to the font needs no
+        // correction. At 16 the padding has to be scaled down proportionally
+        // (10 x 14/16 = 8) to look evenly spaced — which works, but it is a second
+        // number compensating for the first.
+        "icon-size": 14,
         // Zero, because the items carry their own padding: two items at 10px each
         // side are 20px apart, which is exactly one structural gap, and this module
         // takes no padding of its own to add to it.
