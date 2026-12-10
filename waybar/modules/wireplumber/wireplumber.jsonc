@@ -6,7 +6,7 @@
         // and the number is in the tooltip for when you stop to look.
         "format": "{icon}",
         "format-muted": "󰖁",
-        "format-icons": ["󰕾", "󰕿", "󰖀"],
+        "format-icons": ["", "", "", ""],
         "tooltip": true,
         "tooltip-format": "{node_name}\n{volume}%",
 
