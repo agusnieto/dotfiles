@@ -5,7 +5,7 @@ layout {
     focus-ring {
         active-gradient from="#c2436a" to="#35183f" angle=45
         inactive-gradient from="#4a2a37" to="#74424f" angle=45
-        urgent-gradient from="#ff9ab0" to="#c2436a" angle=45
+        urgent-gradient from="#da628a" to="#be2d5d" angle=45
     }
 
     shadow {
@@ -32,6 +32,6 @@ output "eDP-1" {
 recent-windows {
     highlight {
         active-color "#c2436a"
-        urgent-color "#ff9ab0"
+        urgent-color "#da628a"
     }
 }
