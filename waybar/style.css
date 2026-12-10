@@ -86,3 +86,13 @@ window#waybar.hidden {
     margin-right: 10px;
 }
 
+tooltip {
+    background-color: alpha(@bg, 0.94);
+    border: none;
+    border-radius: 0;
+    color: @fg;
+}
+
+tooltip label {
+    color: @fg;
+}
