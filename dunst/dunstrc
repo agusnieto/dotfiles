@@ -1,0 +1,37 @@
+[global]
+    width = 320
+    height = 220
+    origin = top-right
+    offset = 12x12
+    notification_limit = 5
+    frame_width = 0
+    gap_size = 8
+    corner_radius = 8
+    padding = 12
+    horizontal_padding = 12
+    text_icon_padding = 8
+    font = Libertinus Mono 12
+    markup = full
+    format = "<b>%s</b>\n%b"
+    separator_color = frame
+    progress_bar = true
+    progress_bar_height = 4
+    progress_bar_corner_radius = 8
+
+[urgency_low]
+    background = "#1510118c"
+    foreground = "#9c8f92"
+    frame_color = "#151011"
+    timeout = 5
+
+[urgency_normal]
+    background = "#1510118c"
+    foreground = "#eae3e0"
+    frame_color = "#151011"
+    timeout = 8
+
+[urgency_critical]
+    background = "#1510118c"
+    foreground = "#da628a"
+    frame_color = "#da628a"
+    timeout = 0

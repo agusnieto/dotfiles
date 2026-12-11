@@ -29,3 +29,12 @@ layer-rule {
     }
 
 }
+
+layer-rule {
+    match namespace="dunst"
+
+    background-effect {
+        blur true
+        xray false
+    }
+}
