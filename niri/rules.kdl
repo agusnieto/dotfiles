@@ -5,6 +5,7 @@ window-rule {
         xray false
     }
 }
+
 window-rule {
     match app-id="Emacs"
     default-column-width { proportion 0.8; }
@@ -31,8 +32,8 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="dunst"
-
+    match namespace="^notifications$"
+    
     background-effect {
         blur true
         xray false

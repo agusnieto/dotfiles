@@ -29,6 +29,7 @@
         // At the far left it grows into empty space and moves nothing.
         "privacy",
         "bluetooth",
+        "tray",
         "network",
         "wireplumber#sink",
         "wireplumber#source",
@@ -36,6 +37,5 @@
         "idle_inhibitor",
         "power-profiles-daemon",
         "battery",
-        "tray",
     ],
 }
