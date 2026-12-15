@@ -16,12 +16,18 @@
 
         // An application the rewrite map has never heard of still has to look like
         // a window rather than like nothing at all.
-        "window-rewrite-default": "",
+        "window-rewrite-default": "",
         "window-rewrite": {
             "app_id<Emacs>": "",
             "app_id<firefox>": "",
-            "app_id<thunar>": "",
-            "app_id<foot>": ""
+            "app_id<vivaldi-stable>": "󰖟",
+            "app_id<org.gnome.Nautilus>": "",
+            "app_id<foot>": "",
+            "app_id<steam>": "",
+            "app_id<vesktop>": "",
+            "app_id<mpv>": "",
+            "app_id<org.prismlauncher.PrismLauncher>": "󰍳"
+            
         },
 
         // Every state icon is empty: the window glyphs say what is in a workspace,

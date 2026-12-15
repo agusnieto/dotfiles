@@ -24,7 +24,7 @@ input {
         scroll-method "two-finger"
         tap-button-map "left-right-middle"
         click-method "clickfinger"
-        disabled-on-external-mouse
+        //disabled-on-external-mouse
     }
 
     mouse {
