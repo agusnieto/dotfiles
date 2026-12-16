@@ -38,3 +38,12 @@ layer-rule {
         xray false
     }
 }
+
+layer-rule {
+    match namespace="^rofi$"
+
+    background-effect {
+        blur true
+        xray false
+    }
+}
