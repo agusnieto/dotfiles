@@ -24,12 +24,15 @@
     ],
 
     "modules-right": [
-        // First on purpose: this one only exists while something is capturing, and
-        // in a right-anchored box an inserted widget shifts everything to its left.
-        // At the far left it grows into empty space and moves nothing.
+        // The two volatile ones first, in this order. privacy pops in and out
+        // while something is capturing: in a right-anchored box an inserted
+        // widget shifts everything to its left, so at the far left it grows
+        // into empty space and moves nothing. The tray sits next to it because
+        // an applet, once it arrives, stays for the session — rare and
+        // permanent, so the few times it does grow it may push privacy.
         "privacy",
-        "bluetooth",
         "tray",
+        "bluetooth",
         "network",
         "wireplumber#sink",
         "wireplumber#source",
