@@ -9,11 +9,14 @@
 
         // Zero, because the items carry their own padding: the tray is a
         // *container* like workspaces and privacy, so #tray takes no module
-        // padding in style.css and each item carries 8px a side in tray.css.
-        // 8 and not 10: the padding scale is written for 14px glyphs, and
-        // 10 x 14/16 = 8 for an icon this size. Measured before the change:
-        // spacing 8 left the two icons 24px apart centre-to-centre while
-        // everything else on the bar sits 20px apart.
+        // padding in style.css and tray.css pads the icon itself — 10px a
+        // side, the same a privacy item carries, which puts every gap on this
+        // bar at 20. Measured before the fix: spacing 8 left the two icons
+        // 24px apart centre-to-centre against 20px everywhere else.
+        //
+        // The padding goes on the image and not on the item's event box:
+        // GtkEventBox has no CSS gadget, so padding on it resolves and never
+        // reaches the size request.
         "spacing": 0,
 
         // An applet that is idling is not news. Passive items stay collapsed.

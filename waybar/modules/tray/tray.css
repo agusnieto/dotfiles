@@ -3,19 +3,24 @@
    alert, and needs-attention is the one alert the tray can raise. */
 
 /* The items carry the space, the way privacy's do: #tray is padding 0 in
-   style.css and each applet is 8px a side here. 8 and not 10 — the scale is
-   written for 14px glyphs, and these icons are 16 (10 x 14/16 = 8). The
-   children of #tray are the applet event boxes, so `*` reaches each one. */
-#tray > * {
-    padding: 0 8px;
+   style.css, `spacing` is 0 in tray.jsonc, and the padding sits on the icon
+   itself. It cannot sit on the event box: that is the item's outer widget and
+   it has no CSS gadget, so padding on it resolves — get_padding says 8 — and
+   never enters the size request. Measured: a GtkEventBox with `padding: 0 8px`
+   asks for the same width as one with no rule at all; the image is the widget
+   that measures. 10, the same a privacy item takes: 10 + 10 is the 20 every
+   other pair on this bar measures. */
+#tray > * > image {
+    padding: 0 10px;
 }
 
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
 
-/* No padding here: an alert fills the item's own 8px box instead of shrinking
-   it, so one applet raising attention does not change the bar's rhythm. */
+/* The alert takes the item's whole padded box rather than a tighter one, so
+   raising attention does not change the bar's rhythm. (The padding the wiki
+   example put here was inert for the same gadget reason.) */
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
     background-color: @urgent;
