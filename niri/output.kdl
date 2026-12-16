@@ -2,8 +2,21 @@ output "eDP-1" {
     mode "3200x2000@120.000"
     scale 1.75
     transform "normal"
-    position x=0 y=0
+    position x=2560 y=0
     focus-at-startup
+
+    hot-corners {
+        top-left
+    }
+}
+
+// Monitor Liv
+output "HDMI-A-1" {
+    mode "2560x1440@144.000"
+    scale 1
+    transform "normal"
+    position x=0 y=0
+    //focus-at-startup
 
     hot-corners {
         top-left
