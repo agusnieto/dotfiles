@@ -1,13 +1,23 @@
 /* The tray is where other people's apps live, so it gets no background of its
    own on a transparent bar. The only thing up here that earns a block is an
    alert, and needs-attention is the one alert the tray can raise. */
+
+/* The items carry the space, the way privacy's do: #tray is padding 0 in
+   style.css and each applet is 8px a side here. 8 and not 10 — the scale is
+   written for 14px glyphs, and these icons are 16 (10 x 14/16 = 8). The
+   children of #tray are the applet event boxes, so `*` reaches each one. */
+#tray > * {
+    padding: 0 8px;
+}
+
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
 
+/* No padding here: an alert fills the item's own 8px box instead of shrinking
+   it, so one applet raising attention does not change the bar's rhythm. */
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
     background-color: @urgent;
     border-radius: 5px;
-    padding: 0 2px;
 }

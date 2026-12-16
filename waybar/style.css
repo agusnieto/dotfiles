@@ -62,18 +62,19 @@ window#waybar.hidden {
 #wireplumber,
 #backlight,
 #idle_inhibitor,
-#power-profiles-daemon,
-#tray {
+#power-profiles-daemon {
     padding: 0 10px;
 }
 
 /* Container modules take no padding of their own: their items carry the space.
-   Workspaces is a box of buttons and privacy is a box of items, so giving either of
-   them module padding counts the space twice — the first glyph would sit 29px from
-   the screen edge while the last glyph on the right sits 20px, and no margin can fix
-   that because the extra pixels are inside a child. */
+   Workspaces is a box of buttons, privacy is a box of items and the tray is a
+   box of applet icons, so giving any of them module padding counts the space
+   twice — the first glyph would sit 29px from the screen edge while the last
+   glyph on the right sits 20px, and no margin can fix that because the extra
+   pixels are inside a child. */
 #privacy,
-#workspaces {
+#workspaces,
+#tray {
     padding: 0;
 }
 
