@@ -8,10 +8,15 @@
    it has no CSS gadget, so padding on it resolves — get_padding says 8 — and
    never enters the size request. Measured: a GtkEventBox with `padding: 0 8px`
    asks for the same width as one with no rule at all; the image is the widget
-   that measures. 10, the same a privacy item takes: 10 + 10 is the 20 every
-   other pair on this bar measures. */
+   that measures.
+
+   8 and not 10 — the number privacy's items carry. The scale is written in
+   units of the icon: 10 x 14/16 = 8, which is what privacy.jsonc's own note
+   says a 16px icon needs. Tried 10 first: the ink gaps measured equal to
+   privacy's and read wider anyway, because the icon is bigger. At 8 the three
+   gaps read like the rest of the bar. */
 #tray > * > image {
-    padding: 0 10px;
+    padding: 0 8px;
 }
 
 #tray > .passive {

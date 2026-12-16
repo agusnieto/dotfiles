@@ -9,10 +9,11 @@
 
         // Zero, because the items carry their own padding: the tray is a
         // *container* like workspaces and privacy, so #tray takes no module
-        // padding in style.css and tray.css pads the icon itself — 10px a
-        // side, the same a privacy item carries, which puts every gap on this
-        // bar at 20. Measured before the fix: spacing 8 left the two icons
-        // 24px apart centre-to-centre against 20px everywhere else.
+        // padding in style.css and tray.css pads the icon itself — 8px a
+        // side, which is 10 x 14/16: the scale is written in units of the
+        // icon (privacy.jsonc's own note). Measured before the fix: spacing 8
+        // left the two icons 24px apart centre-to-centre against 20px
+        // everywhere else.
         //
         // The padding goes on the image and not on the item's event box:
         // GtkEventBox has no CSS gadget, so padding on it resolves and never
