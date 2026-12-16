@@ -10,10 +10,13 @@ configuration {
 * {
     bg: #1510118c;
     fg: #eae3e0;
-    fg-dim: #9c8f92;
-    accent: #c2436a;
-    urgent: #da628a;
     notice: #cea3dc;
+
+    /* No alternating rows: the default theme paints every second one lightbg,
+       and a list that alternates reads as two lists. */
+    alternate-normal-background: transparent;
+    alternate-normal-foreground: @fg;
+    normal-foreground: @fg;
 }
 
 window {
@@ -38,19 +41,19 @@ inputbar {
 }
 
 prompt {
-    text-color: @fg-dim;
+    text-color: @fg;
 }
 
 entry {
     text-color: @fg;
-    placeholder-color: @fg-dim;
+    placeholder-color: @fg;
 }
 
 listview {
     border: 0;
     padding: 0;
     spacing: 2px;
-    scrollbar: true;
+    scrollbar: false;
     fixed-height: 0;
     lines: 8;
 }
@@ -68,8 +71,8 @@ element normal.normal {
 }
 
 element selected.normal {
-    background-color: @accent;
-    text-color: #0c0809;
+    background-color: transparent;
+    text-color: @notice;
 }
 
 element-text {
@@ -78,14 +81,6 @@ element-text {
 
 element-icon {
     size: 16px;
-}
-
-scrollbar {
-    border: 0;
-    background-color: transparent;
-    width: 4px;
-    handle-width: 8px;
-    handle-color: @fg-dim;
 }
 
 textbox {
