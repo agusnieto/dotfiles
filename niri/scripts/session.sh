@@ -6,7 +6,7 @@ choice=$(printf 'lock\nsuspend\nreboot\npoweroff' | rofi -dmenu -i -p 'session')
 [ -n "$choice" ] || exit 0
 
 case "$choice" in
-    lock)     exec swaylock -f -c 171717 ;;
+    lock)     exec "$(dirname "$0")/lock.sh" ;;
     suspend)  exec systemctl suspend ;;
     reboot)   exec systemctl reboot ;;
     poweroff) exec systemctl poweroff ;;

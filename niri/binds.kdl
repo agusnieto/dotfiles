@@ -17,7 +17,7 @@ binds {
     // "DE" ........................................
     Mod+F1      { show-hotkey-overlay; }
 
-    Mod+L { spawn "swaylock" "-f" "-c" "171717"; }
+    Mod+L { spawn-sh "~/.config/niri/scripts/lock.sh"; }
     Mod+Shift+L { power-off-monitors; }
 
     Mod+G       { toggle-overview; }

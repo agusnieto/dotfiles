@@ -7,4 +7,4 @@
 
 set -u
 
-swaylock -f -c 171717
+swaylock -f
