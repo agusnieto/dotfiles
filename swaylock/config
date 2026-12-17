@@ -1,4 +1,6 @@
-# 4 - always-on ring: indicator-idle-visible; the ring stays, the state is a white word inside
+# swaylock — the always-on ring: the ring stays, the state is a white word inside.
+# Rendered by k-style; edit templates/swaylock/config, not ~/.config/swaylock/config.
+
 color=0c0809
 indicator-idle-visible
 
