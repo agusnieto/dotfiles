@@ -1,4 +1,4 @@
-@import "colors.css";
+@import "k-style.css";
 
 @import "modules/backlight/backlight.css";
 @import "modules/battery/battery.css";
@@ -11,11 +11,6 @@
 @import "modules/privacy/privacy.css";
 @import "modules/tray/tray.css";
 @import "modules/wireplumber/wireplumber.css";
-
-* {
-    font-family: "LibertinusMono Nerd Font", "Font Awesome 7 Free", sans-serif;
-    font-size: 14px;
-}
 
 /* Two numbers for surfaces, and no others: 0.55 alpha for anything translucent,
    8px radius for anything floating. Shape numbers ride the Fibonacci set the rest

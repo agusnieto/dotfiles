@@ -4,3 +4,8 @@
 @define-color notice #cea3dc;
 @define-color urgent #da628a;
 @define-color accent #c2436a;
+
+* {
+    font-family: "LibertinusMono Nerd Font", "Font Awesome 7 Free", sans-serif;
+    font-size: 14px;
+}
