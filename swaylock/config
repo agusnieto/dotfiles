@@ -2,7 +2,7 @@
 # Rendered by k-style; edit templates/swaylock/config, not ~/.config/swaylock/config.
 
 color=0c0809
-font=LibertinusMono Nerd Font Mono
+font=LibertinusMono Nerd Font
 indicator-idle-visible
 
 inside-color=00000000
