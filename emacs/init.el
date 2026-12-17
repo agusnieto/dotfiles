@@ -33,6 +33,10 @@
 (setq inhibit-startup-screen t)
 (setq inhibit-startup-echo-area-message "neo")
 
+;; intendation
+(setq-default indent-tabs-mode nil)
+(setq-default tab-width 4)
+
 ;; clipboard
 (setq select-enable-clipboard t)
 (setq select-enable-primary t)
@@ -43,6 +47,8 @@
 (setq dired-dwim-target t)
 (setq dired-kill-when-opening-new-dired-buffer t)
 (setq dired-auto-revert-buffer t)
+(add-hook 'dired-mode-hook #'dired-hide-details-mode)
+
 
 ;; == COMPLETION ==
 (setq completion-styles '(basic substring flex))
@@ -61,37 +67,6 @@
 (global-set-key [remap list-buffers] 'ibuffer)
 
 ;; == PACKAGES ==
-(use-package gptel
-  :ensure t
-  :commands (gptel gptel-send gptel-menu gptel-add-file)
-  :bind ("C-c g" . gptel-send)
-  :config
-  (gptel-make-deepseek "Z.ai"
-    :host "api.z.ai"
-    :endpoint "/api/paas/v4/chat/completions"
-    :key #'gptel-api-key-from-auth-source
-    :stream t
-    :models '(glm-5.3-flash glm-4.6))
-  (setq gptel-model 'deepseek-flash
-        gptel-backend
-        (gptel-make-deepseek "DeepSeek"
-          :stream t
-          :key #'gptel-api-key-from-auth-source
-          :models
-          '((deepseek-flash
-             :description "DeepSeek-V4.1-Flash"
-             :capabilities (media url tool-use reasoning json)
-             :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp")
-             :context-window 1000
-             :input-cost 0.3
-             :output-cost 1.2)
-            (deepseek-v4-pro
-             :description "DeepSeek-V4-Pro-0813"
-             :capabilities (tool-use reasoning json)
-             :context-window 1000
-             :input-cost 1.32
-             :output-cost 3.96)))))
-
 (use-package nov
   :ensure t
   :mode ("\\.epub\\'" . nov-mode)
@@ -114,13 +89,20 @@
 (use-package markdown-mode
   :ensure t)
 
+(use-package kdl-mode
+  :ensure t)
+
+(use-package json-mode
+  :ensure t)
+
 ;; Themes
 
 (use-package doom-themes
   :ensure t)
 
 ;; === PERSONALIZATION ==
-(load-theme 'doom-rouge t)
+(load-theme 'doom-tokyo-night t)
+
 ;; faces
 (set-face-attribute 'default nil
-		    :font "Libertinus Mono-15")
+		    :font "LibertinusMono Nerd Font Mono-15")
