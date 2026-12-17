@@ -1,12 +1,12 @@
-# 4 - always-on ring: indicator-idle-visible; the interior flashes opaque on state
+# 4 - always-on ring: indicator-idle-visible; the ring stays, the state is a white word inside
 color=0c0809
 indicator-idle-visible
 
 inside-color=00000000
-inside-ver-color=eae3e0
-inside-clear-color=eae3e0
-inside-wrong-color=eae3e0
-inside-caps-lock-color=ddbe88
+inside-ver-color=00000000
+inside-clear-color=00000000
+inside-wrong-color=00000000
+inside-caps-lock-color=00000000
 
 line-color=00000000
 line-ver-color=00000000
@@ -25,7 +25,7 @@ key-hl-color=c2436a
 bs-hl-color=da628a
 
 text-color=eae3e0
-text-ver-color=c2436a
-text-clear-color=c2436a
-text-wrong-color=c2436a
-text-caps-lock-color=0c0809
+text-ver-color=eae3e0
+text-clear-color=eae3e0
+text-wrong-color=eae3e0
+text-caps-lock-color=eae3e0
