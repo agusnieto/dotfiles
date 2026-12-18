@@ -49,8 +49,10 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="^awww-daemonbackdrop$"
-    match layer="background"
+    // One match directive, not two: multiple match lines are OR in niri, so two
+    // lines would match every background surface (both awww daemons) and move
+    // the desktop's wallpaper into the backdrop as well.
+    match namespace="^awww-daemonbackdrop$" layer="background"
 
     place-within-backdrop true
 }
