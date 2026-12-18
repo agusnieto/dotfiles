@@ -8,6 +8,9 @@ spawn-at-startup "sh" "-c" "wl-paste --watch cliphist store"
 spawn-at-startup "dunst"
 spawn-at-startup "waybar"
 spawn-at-startup "/home/neo/.config/niri/scripts/idle.sh"
+spawn-at-startup "awww-daemon"
+spawn-at-startup "awww-daemon" "--namespace" "backdrop"
+spawn-at-startup "/home/neo/.config/niri/scripts/awww.sh"
 
 // Options ........................................
 prefer-no-csd

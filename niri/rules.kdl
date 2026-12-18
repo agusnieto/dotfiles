@@ -47,3 +47,10 @@ layer-rule {
         xray false
     }
 }
+
+layer-rule {
+    match namespace="^awww-daemonbackdrop$"
+    match layer="background"
+
+    place-within-backdrop true
+}
