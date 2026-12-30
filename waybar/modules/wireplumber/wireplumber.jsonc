@@ -20,8 +20,8 @@
         // works today; a mixer belongs on the right click when one is chosen.
         // left: mute, one command. right: the mixer, which is the only way to
         // reach a specific device or stream without leaving the bar.
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-right": "foot -e wiremix",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click": "foot -e wiremix",
         "scroll-step": 5
     },
 
@@ -32,7 +32,8 @@
         "format-icons": [""],
         "tooltip": true,
         "tooltip-format": "{node_name}\n{volume}%",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-click": "foot -e wiremix",
         "scroll-step": 5
     }
 }
