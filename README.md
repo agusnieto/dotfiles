@@ -1,5 +1,5 @@
 ```markdown
-> my configs test
+> my configs
 ```
 
 ---
