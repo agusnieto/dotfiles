@@ -1,3 +1,4 @@
+// arch
 output "eDP-1" {
     mode "3200x2000@120.000"
     scale 1.75
@@ -9,3 +10,16 @@ output "eDP-1" {
         top-left
     }
 }
+
+// tecra
+// output "eDP-1" {
+//     mode "1920x1080@60.020"
+//     scale 1
+//     transform "normal"
+//     position x=0 y=0
+//     focus-at-startup
+
+//     hot-corners {
+//         top-left
+//     }
+// }
